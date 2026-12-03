@@ -106,6 +106,18 @@ modules:
       - mkdir -p ${FLATPAK_DEST}/libreoffice ${FLATPAK_DEST}/bin
       - cp -a unpacked/opt/libreoffice*/. ${FLATPAK_DEST}/libreoffice/
       - ln -sf ${FLATPAK_DEST}/libreoffice/program/soffice ${FLATPAK_DEST}/bin/soffice
+      # PDF 30-in-1 only runs "soffice --headless --convert-to": it never shows LibreOffice's window, help,
+      # templates or wizards, runs no macros (Python, Java) and opens no databases. One icon theme is kept.
+      - |
+        cd ${FLATPAK_DEST}/libreoffice
+        find share/config -name 'images_*.zip' ! -name 'images_colibre.zip' -delete
+        rm -rf help share/gallery share/template share/wizards share/extensions/nlpsolver \
+          share/extensions/wiki-publisher share/Scripts/python share/firebird program/classes \
+          program/python program/python.bin program/python-core-* program/libpython* program/pythonloader* \
+          program/pythonscript.py program/uno.py program/unohelper.py program/officehelper.py \
+          program/libpyuno* program/pyuno* program/libpostgresql-sdbc* program/libfirebird_sdbclo.so \
+          program/libfbclient.so* program/libEngine12.so program/libmysql* program/libjdbclo.so \
+          program/libhsqldb.so
     sources:
       - type: archive
         only-arches:
