@@ -145,7 +145,7 @@ modules:
     sources:
       - type: archive
         url: https://warlordsoftwares.com/static/app_builds/flatpak/FLATPAK_PDF-30-IN-1.tar.gz
-        sha256: 21d4ab335f93361d80087169e40136b7c45b61a9e7fa3974decfcd4f17a8697f
+        sha256: 70be56047f015c8644852b5bdaf9e0765e522770847a602a31e36f13aa464f7c
       - type: script
         dest-filename: pdf30in1
         commands:
